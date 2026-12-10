@@ -1,0 +1,16 @@
+cloudProvider: aws
+awsRegion: us-east-2
+
+autoDiscovery:
+  clusterName: hello-world-eks
+
+rbac:
+  create: true
+  clusterScoped: true
+  serviceAccount:
+    create: true
+    name: cluster-autoscaler
+    annotations:
+      eks.amazonaws.com/role-arn: arn:aws:iam::876875539344:role/hello-world-eks-cluster-autoscaler
+
+replicaCount: 1

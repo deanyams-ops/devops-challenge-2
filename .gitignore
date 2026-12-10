@@ -1,0 +1,38 @@
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+credentials
+secrets/
+
+
+# Jenkins
+*.log
+
+# macOS
+.DS_Store
+
+# Node.js dependencies
+**/node_modules/
+
+# Terraform state, backups and saved plans
+**/terraform.tfstate
+**/terraform.tfstate.*
+**/*.tfplan
+**/tfplan
+
+# Accidental package-lock backup
+app/package-lock 2.json
