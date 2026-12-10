@@ -40,6 +40,13 @@ resource "aws_iam_role_policy" "jenkins_aws_access" {
       {
         Effect = "Allow"
         Action = [
+          "ecr:DescribeRepositories"
+        ]
+        Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
           "ecr:BatchCheckLayerAvailability",
           "ecr:CompleteLayerUpload",
           "ecr:InitiateLayerUpload",
