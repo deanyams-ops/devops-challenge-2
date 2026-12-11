@@ -10,7 +10,7 @@ on:
       - '.github/workflows/ecr-build-push.yml'
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 env:
@@ -72,3 +72,17 @@ jobs:
             ./app
 
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+
+      # 7. Update Helm with the newly published image
+      - name: Update Helm image tag
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          sed -i "s/^  tag: .*/  tag: \"${IMAGE_TAG}\"/" helm/hello-world/values.yaml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add helm/hello-world/values.yaml
+          git commit -m "Update Helm image to ${IMAGE_TAG}"
+          git push origin HEAD:gitops
