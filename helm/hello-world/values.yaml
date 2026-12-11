@@ -4,7 +4,7 @@ replicaCount: 2
 image:
   repository: 876875539344.dkr.ecr.us-east-2.amazonaws.com/hello-world-app
   pullPolicy: IfNotPresent
-  tag: "1.0"
+  tag: "c28c5695630f7d90cf89e20c368f350adea3b48a"
 
 service:
   type: ClusterIP
