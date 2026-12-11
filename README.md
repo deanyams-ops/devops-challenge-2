@@ -369,4 +369,4 @@ Suggested evidence to include with the submission:
     targets.
 -   Cluster Autoscaler logs and scale-up / scale-down evidence.
 -   AWS Service Quotas request or Auto Scaling activity showing the
-    `VcpuLimitExceeded` limitation.
+    `VcpuLimitExceeded` limitations.
